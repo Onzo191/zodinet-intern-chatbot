@@ -1,0 +1,1631 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import modern Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+@layer base {
+  * {
+    font-family:
+      'Inter',
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      'Roboto',
+      'Oxygen',
+      'Ubuntu',
+      'Cantarell',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* Widget Launcher */
+  .widget-launcher {
+    @apply fixed bottom-6 right-6 z-[9999];
+  }
+
+  .widget-launcher-button {
+    @apply w-14 h-14 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 
+           text-white rounded-full shadow-launcher flex items-center justify-center transition-all duration-300 ease-out
+           hover:scale-110 active:scale-95 border-none cursor-pointer font-medium;
+  }
+
+  .widget-launcher-button:hover {
+    @apply shadow-launcher-hover;
+  }
+
+  .widget-notification-badge {
+    @apply absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs font-bold
+           rounded-full flex items-center justify-center animate-bounce;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Widget Container - Responsive */
+  .widget-container {
+    @apply fixed bottom-20 right-6 w-[420px] h-[650px] bg-white rounded-3xl shadow-widget z-[9999]
+           flex flex-col overflow-hidden border border-gray-100/80 backdrop-blur-lg;
+    max-width: calc(100vw - 3rem);
+    max-height: calc(100vh - 6rem);
+    @apply animate-slide-up;
+  }
+
+  /* Desktop larger screens */
+  @media (min-width: 1200px) {
+    .widget-container {
+      @apply w-[480px] h-[700px] bottom-24 right-8;
+    }
+  }
+
+  /* Tablet */
+  @media (max-width: 1024px) {
+    .widget-container {
+      @apply w-[380px] h-[600px] bottom-20 right-4;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+    .widget-container {
+      @apply w-[calc(100vw-1rem)] h-[calc(100vh-2rem)] bottom-2 right-2 left-2 rounded-2xl;
+      max-width: none;
+      max-height: none;
+    }
+  }
+
+  /* Small mobile */
+  @media (max-width: 480px) {
+    .widget-container {
+      @apply w-[calc(100vw-0.5rem)] h-[calc(100vh-1rem)] bottom-1 right-1 left-1 rounded-xl;
+    }
+  }
+
+  /* Dark mode for widget container */
+  @media (prefers-color-scheme: dark) {
+    .widget-container {
+      @apply bg-gray-900 border-gray-800/80;
+    }
+  }
+
+  /* Header */
+  .widget-header {
+    @apply bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 text-white px-5 py-4 
+           flex justify-between items-center relative;
+    background-size: 200% 200%;
+    @apply animate-gradient;
+  }
+
+  .widget-header::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-black/5 pointer-events-none;
+  }
+
+  .widget-header-info {
+    @apply flex items-center gap-3 relative z-10;
+  }
+
+  .widget-avatar {
+    @apply w-10 h-10 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm
+           border border-white/30;
+  }
+
+  .widget-header-text {
+    @apply flex flex-col;
+  }
+
+  .widget-title {
+    @apply text-base font-semibold m-0 leading-tight tracking-tight;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .widget-status {
+    @apply flex items-center gap-2 mt-1;
+  }
+
+  .widget-status-dot {
+    @apply w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse shadow-lg;
+    box-shadow: 0 0 6px rgba(34, 197, 94, 0.6);
+  }
+
+  .widget-subtitle {
+    @apply text-xs opacity-90 font-medium tracking-wide;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .widget-header-actions {
+    @apply flex items-center gap-1.5 relative z-10;
+  }
+
+  /* Menu */
+  .widget-menu {
+    @apply relative;
+  }
+
+  .widget-menu-button {
+    @apply w-8 h-8 bg-white/15 hover:bg-white/25 rounded-full flex items-center justify-center
+           transition-all duration-200 border-none cursor-pointer text-white backdrop-blur-sm
+           border border-white/20 hover:border-white/30;
+  }
+
+  .widget-close-button {
+    @apply w-8 h-8 bg-white/15 hover:bg-red-500 rounded-full flex items-center justify-center
+           transition-all duration-200 border-none cursor-pointer text-white backdrop-blur-sm
+           border border-white/20 hover:border-red-500/50 hover:rotate-90;
+  }
+
+  .widget-dropdown {
+    @apply absolute top-10 right-0 bg-white/95 backdrop-blur-xl rounded-2xl shadow-dropdown 
+           border border-gray-100/80 min-w-[220px] overflow-hidden z-50;
+    @apply animate-fade-in-down;
+  }
+
+  /* Dark mode for dropdown */
+  @media (prefers-color-scheme: dark) {
+    .widget-dropdown {
+      @apply bg-gray-800/95 border-gray-700/80;
+    }
+  }
+
+  .widget-dropdown-item {
+    @apply px-4 py-3 flex items-center gap-3 cursor-pointer text-gray-700 hover:bg-blue-50
+           transition-all duration-200 border-b border-gray-50 last:border-b-0 font-medium text-sm;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Dark mode for dropdown items */
+  @media (prefers-color-scheme: dark) {
+    .widget-dropdown-item {
+      @apply text-gray-200 hover:bg-gray-700/80 border-b border-gray-700;
+    }
+  }
+
+  .widget-dropdown-item:first-child {
+    @apply rounded-t-2xl;
+  }
+
+  .widget-dropdown-item:last-child {
+    @apply rounded-b-2xl;
+  }
+
+  .widget-dropdown-item svg {
+    @apply text-blue-600 transition-transform duration-200 w-4 h-4;
+  }
+
+  .widget-dropdown-item:hover svg {
+    @apply scale-110;
+  }
+
+  .widget-dropdown-item-danger svg {
+    @apply text-red-500;
+  }
+
+  .widget-dropdown-item:hover {
+    @apply bg-blue-50 text-gray-800;
+  }
+
+  /* Dark mode hover for dropdown items */
+  @media (prefers-color-scheme: dark) {
+    .widget-dropdown-item:hover {
+      @apply bg-gray-700/80 text-gray-100;
+    }
+  }
+
+  /* Messages */
+  .widget-messages {
+    @apply bg-gradient-to-b from-blue-50/30 via-white to-purple-50/20;
+    flex: 1 1 0; /* Take remaining space, can shrink to 0 */
+    min-height: 100px; /* Minimum height to always show at least some messages */
+    overflow: hidden;
+  }
+
+  /* Dark mode for messages background */
+  @media (prefers-color-scheme: dark) {
+    .widget-messages {
+      @apply bg-gradient-to-b from-gray-800/30 via-gray-900 to-gray-800/20;
+    }
+  }
+
+  .widget-welcome {
+    @apply flex flex-col items-center justify-center h-full text-center px-6;
+  }
+
+  .widget-welcome-avatar {
+    @apply text-4xl mb-3 animate-bounce;
+  }
+
+  .widget-welcome h4 {
+    @apply text-lg font-semibold text-gray-800 mb-2 m-0 tracking-tight;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Dark mode for welcome text */
+  @media (prefers-color-scheme: dark) {
+    .widget-welcome h4 {
+      @apply text-gray-100;
+    }
+  }
+
+  .widget-welcome p {
+    @apply text-gray-600 m-0 font-medium leading-relaxed text-sm;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Dark mode for welcome paragraph */
+  @media (prefers-color-scheme: dark) {
+    .widget-welcome p {
+      @apply text-gray-300;
+    }
+  }
+
+  .widget-messages-list {
+    @apply p-4 space-y-3 overflow-y-auto;
+    height: 100%; /* Take full height of flexible parent */
+    display: flex;
+    flex-direction: column;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(156, 163, 175, 0.5) transparent;
+  }
+
+  /* Dark mode scrollbar */
+  @media (prefers-color-scheme: dark) {
+    .widget-messages-list {
+      scrollbar-color: rgba(107, 114, 128, 0.7) transparent;
+    }
+  }
+
+  .widget-messages-list::-webkit-scrollbar {
+    @apply w-1;
+  }
+
+  .widget-messages-list::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .widget-messages-list::-webkit-scrollbar-thumb {
+    @apply bg-gray-300/60 rounded-full;
+  }
+
+  /* Dark mode webkit scrollbar */
+  @media (prefers-color-scheme: dark) {
+    .widget-messages-list::-webkit-scrollbar-thumb {
+      @apply bg-gray-600/70 rounded-full;
+    }
+  }
+
+  .widget-messages-list::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400/70;
+  }
+
+  /* Dark mode webkit scrollbar hover */
+  @media (prefers-color-scheme: dark) {
+    .widget-messages-list::-webkit-scrollbar-thumb:hover {
+      @apply bg-gray-500/80;
+    }
+  }
+
+  /* Messages */
+  .widget-message {
+    @apply flex items-end gap-2.5;
+    @apply animate-message-slide;
+  }
+
+  /* Bot and Agent messages - aligned to the left */
+  .widget-message-BOT,
+  .widget-message-AGENT {
+    @apply flex-row;
+  }
+
+  /* Visitor messages - aligned to the right */
+  .widget-message-VISITOR {
+    @apply flex-row-reverse;
+  }
+
+  .widget-message-avatar {
+    @apply w-7 h-7 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full
+           flex items-center justify-center text-white flex-shrink-0 mb-1 shadow-lg
+           border-2 border-white text-xs;
+  }
+
+  /* Dark mode for message avatars */
+  @media (prefers-color-scheme: dark) {
+    .widget-message-avatar {
+      @apply border-gray-700;
+    }
+  }
+
+  /* Different avatar colors for different sender types */
+  .widget-message-BOT .widget-message-avatar {
+    @apply bg-gradient-to-br from-blue-500 to-purple-600;
+  }
+
+  .widget-message-AGENT .widget-message-avatar {
+    @apply bg-gradient-to-br from-green-500 to-emerald-600;
+  }
+
+  .widget-message-VISITOR .widget-message-avatar {
+    @apply bg-gradient-to-br from-gray-400 to-gray-600;
+  }
+
+  .widget-message-content {
+    @apply max-w-[85%];
+  }
+
+  .widget-message-bubble {
+    @apply px-3 py-2.5 rounded-2xl text-sm leading-relaxed shadow-sm font-medium;
+    font-family: 'Inter', sans-serif;
+    word-wrap: break-word;
+  }
+
+  /* Bot and Agent message bubbles - left side styling */
+  .widget-message-BOT .widget-message-bubble {
+    @apply bg-white text-gray-800 rounded-bl-md border border-gray-100/80 shadow-md;
+  }
+
+  .widget-message-AGENT .widget-message-bubble {
+    @apply bg-white text-gray-800 rounded-bl-md border border-gray-100/80 shadow-md;
+  }
+
+  /* Agent avatar style: same shape as bot, but green gradient */
+  .widget-message-AGENT .widget-message-avatar {
+    @apply bg-gradient-to-br from-green-500 to-emerald-600;
+  }
+
+  /* Dark mode for bot/agent message bubbles */
+  @media (prefers-color-scheme: dark) {
+    .widget-message-BOT .widget-message-bubble,
+    .widget-message-AGENT .widget-message-bubble {
+      @apply bg-gray-800 text-gray-100 border-gray-700/80;
+    }
+  }
+
+  /* Dark mode for agent avatar */
+  @media (prefers-color-scheme: dark) {
+    .widget-message-AGENT .widget-message-avatar {
+      @apply bg-gradient-to-br from-green-700 to-emerald-800 border-gray-700;
+    }
+  }
+
+  /* Visitor message bubbles - right side styling */
+  .widget-message-VISITOR .widget-message-bubble {
+    @apply bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-br-md shadow-message;
+  }
+
+  .widget-message-time {
+    @apply text-xs text-gray-500 mt-1.5 font-medium;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Dark mode for message time */
+  @media (prefers-color-scheme: dark) {
+    .widget-message-time {
+      @apply text-gray-400;
+    }
+  }
+
+  /* Message Actions */
+  .widget-message-actions {
+    @apply flex items-center gap-1.5 mt-1.5;
+  }
+
+  .widget-speak-button {
+    @apply w-6 h-6 bg-gray-100 hover:bg-blue-100 text-gray-600 hover:text-blue-600 
+           rounded-full flex items-center justify-center transition-all duration-200
+           border-none cursor-pointer shadow-sm hover:shadow-md opacity-70 hover:opacity-100;
+  }
+
+  /* Speaking state */
+  .widget-speak-button.speaking {
+    @apply bg-blue-500 text-white shadow-lg scale-105 opacity-100;
+    animation: speaking-pulse 1.5s ease-in-out infinite;
+  }
+
+  .widget-speak-button.speaking:hover {
+    @apply bg-blue-600;
+  }
+
+  /* Speaking animation */
+  @keyframes speaking-pulse {
+    0%,
+    100% {
+      @apply shadow-lg;
+      box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.4);
+    }
+    50% {
+      @apply shadow-xl;
+      box-shadow: 0 6px 20px 0 rgba(59, 130, 246, 0.6);
+    }
+  }
+
+  /* Dark mode for speak button */
+  @media (prefers-color-scheme: dark) {
+    .widget-speak-button {
+      @apply bg-gray-700 hover:bg-blue-900/50 text-gray-400 hover:text-blue-400;
+    }
+
+    .widget-speak-button.speaking {
+      @apply bg-blue-600 text-white;
+    }
+
+    .widget-speak-button.speaking:hover {
+      @apply bg-blue-700;
+    }
+  }
+
+  .widget-speak-button:hover {
+    @apply scale-105;
+  }
+
+  .widget-speak-button:active {
+    @apply scale-95;
+  }
+
+  .widget-speak-button svg {
+    @apply transition-transform duration-200 w-3 h-3;
+  }
+
+  .widget-speak-button:hover svg {
+    @apply transform scale-110;
+  }
+
+  /* Time alignment for different sender types */
+  .widget-message-BOT .widget-message-time,
+  .widget-message-AGENT .widget-message-time {
+    @apply text-left text-gray-600;
+  }
+
+  /* Dark mode for bot/agent message time */
+  @media (prefers-color-scheme: dark) {
+    .widget-message-BOT .widget-message-time,
+    .widget-message-AGENT .widget-message-time {
+      @apply text-gray-400;
+    }
+  }
+
+  .widget-message-VISITOR .widget-message-time {
+    @apply text-right text-white;
+  }
+
+  /* Dark mode for visitor message time */
+  @media (prefers-color-scheme: dark) {
+    .widget-message-VISITOR .widget-message-time {
+      @apply text-white;
+    }
+  }
+
+  /* Typing Indicator */
+  .widget-typing-indicator {
+    @apply flex gap-1 py-2;
+  }
+
+  .widget-typing-dot {
+    @apply w-1.5 h-1.5 bg-blue-500 rounded-full;
+    @apply animate-typing-bounce;
+  }
+
+  .widget-typing-dot:nth-child(1) {
+    animation-delay: 0s;
+  }
+
+  .widget-typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .widget-typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+
+  /* Input */
+  .widget-input {
+    @apply bg-white/95 backdrop-blur-sm border-t border-gray-100/80 px-4 py-4;
+    flex-shrink: 0; /* Never shrink */
+    flex-grow: 0; /* Don't grow beyond content */
+    /* Remove any height constraints */
+  }
+
+  /* Dark mode for input section */
+  @media (prefers-color-scheme: dark) {
+    .widget-input {
+      @apply bg-gray-900/95 border-gray-800/80;
+    }
+  }
+
+  .widget-input-form {
+    @apply mb-3;
+  }
+
+  .widget-input-container {
+    @apply flex items-end gap-2 relative;
+  }
+
+  .widget-input-field {
+    @apply flex-1 px-3 py-2.5 border border-gray-200/80 rounded-xl resize-none
+           focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50
+           placeholder-gray-500 bg-gray-50/80 focus:bg-white transition-all duration-300
+           text-sm leading-relaxed font-medium shadow-sm;
+    min-height: 42px;
+    /* Remove max-height completely for unlimited expansion */
+    font-family: 'Inter', sans-serif;
+    overflow-y: hidden; /* Hide scrollbar, let it expand */
+  }
+
+  /* Dark mode for input field */
+  @media (prefers-color-scheme: dark) {
+    .widget-input-field {
+      @apply border-gray-700/80 placeholder-gray-400 bg-gray-800/80 focus:bg-gray-800 text-gray-100;
+    }
+  }
+
+  .widget-input-field::placeholder {
+    @apply font-normal text-gray-400;
+  }
+
+  /* Dark mode for placeholder */
+  @media (prefers-color-scheme: dark) {
+    .widget-input-field::placeholder {
+      @apply text-gray-500;
+    }
+  }
+
+  .widget-send-button {
+    @apply w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700
+           text-white rounded-xl flex items-center justify-center transition-all duration-300
+           border-none cursor-pointer flex-shrink-0 shadow-lg hover:shadow-xl;
+  }
+
+  .widget-send-button:hover:not(:disabled) {
+    @apply scale-105;
+    transform: scale(1.05) rotate(5deg);
+  }
+
+  .widget-send-button:disabled {
+    @apply bg-gray-300 cursor-not-allowed opacity-50;
+  }
+
+  /* Dark mode for disabled send button */
+  @media (prefers-color-scheme: dark) {
+    .widget-send-button:disabled {
+      @apply bg-gray-600;
+    }
+  }
+
+  .widget-send-button svg {
+    @apply w-4 h-4;
+  }
+
+  /* Microphone Button */
+  .widget-mic-button {
+    @apply w-10 h-10 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl 
+           flex items-center justify-center transition-all duration-300
+           border-none cursor-pointer flex-shrink-0 shadow-sm hover:shadow-md;
+  }
+
+  /* Dark mode for mic button */
+  @media (prefers-color-scheme: dark) {
+    .widget-mic-button {
+      @apply bg-gray-700 hover:bg-gray-600 text-gray-300;
+    }
+  }
+
+  .widget-mic-button:hover:not(:disabled) {
+    @apply scale-105;
+  }
+
+  .widget-mic-button:disabled {
+    @apply bg-gray-200 cursor-not-allowed opacity-50 text-gray-400;
+  }
+
+  /* Dark mode for disabled mic button */
+  @media (prefers-color-scheme: dark) {
+    .widget-mic-button:disabled {
+      @apply bg-gray-800 text-gray-600;
+    }
+  }
+
+  .widget-mic-button svg {
+    @apply w-4 h-4;
+  }
+
+  /* Recording state styling */
+  .widget-mic-button.listening {
+    @apply bg-red-500 hover:bg-red-600 text-white shadow-lg;
+    animation: pulse-red 2s ease-in-out infinite;
+  }
+
+  /* Upload Button */
+  .widget-upload-button {
+    @apply w-10 h-10 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl 
+           flex items-center justify-center transition-all duration-300
+           border-none cursor-pointer flex-shrink-0 shadow-sm hover:shadow-md;
+  }
+
+  /* Dark mode for upload button */
+  @media (prefers-color-scheme: dark) {
+    .widget-upload-button {
+      @apply bg-gray-700 hover:bg-gray-600 text-gray-300;
+    }
+  }
+
+  .widget-upload-button:hover:not(:disabled) {
+    @apply scale-105;
+  }
+
+  .widget-upload-button:disabled {
+    @apply bg-gray-200 cursor-not-allowed opacity-50 text-gray-400;
+  }
+
+  /* Dark mode for disabled upload button */
+  @media (prefers-color-scheme: dark) {
+    .widget-upload-button:disabled {
+      @apply bg-gray-800 text-gray-600;
+    }
+  }
+
+  .widget-upload-button svg {
+    @apply transition-transform duration-200 w-4 h-4;
+  }
+
+  .widget-upload-button:hover svg {
+    @apply transform scale-110;
+  }
+
+  /* Image Preview Styles */
+  /* Image Preview Styles */
+  .widget-image-preview {
+    @apply mb-2 px-1;
+  }
+
+  .widget-image-container {
+    @apply relative inline-block rounded-lg shadow-lg border border-gray-200/80;
+    /* Remove overflow-hidden to prevent clipping the remove button */
+  }
+
+  /* Dark mode for image container */
+  @media (prefers-color-scheme: dark) {
+    .widget-image-container {
+      @apply border-gray-700/80;
+    }
+  }
+
+  .widget-preview-image {
+    @apply max-w-40 max-h-28 object-cover rounded-lg;
+    /* Add overflow-hidden here instead to maintain rounded corners */
+    overflow: hidden;
+  }
+
+  .widget-remove-image {
+    @apply absolute -top-2 -right-2 w-6 h-6 bg-red-500 hover:bg-red-600 text-white 
+           rounded-full flex items-center justify-center transition-all duration-200
+           border-2 border-white shadow-lg hover:shadow-xl border-none cursor-pointer;
+    /* Increased positioning and size for better visibility */
+  }
+
+  /* Dark mode for remove image button */
+  @media (prefers-color-scheme: dark) {
+    .widget-remove-image {
+      @apply border-gray-800;
+    }
+  }
+
+  .widget-remove-image:hover {
+    @apply scale-110 rotate-90;
+  }
+
+  .widget-remove-image svg {
+    @apply transition-transform duration-200 w-4 h-4;
+    /* Increased icon size */
+  }
+
+  /* Speech warning */
+  .widget-speech-warning {
+    @apply absolute -top-10 left-0 right-0 bg-yellow-100 text-yellow-800 text-xs 
+           px-2 py-1.5 rounded-lg border border-yellow-200 text-center font-medium shadow-sm;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Dark mode for speech warning */
+  @media (prefers-color-scheme: dark) {
+    .widget-speech-warning {
+      @apply bg-yellow-900/80 text-yellow-200 border-yellow-700;
+    }
+  }
+
+  .widget-footer {
+    @apply text-center text-xs text-gray-400 font-medium;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Dark mode for footer */
+  @media (prefers-color-scheme: dark) {
+    .widget-footer {
+      @apply text-gray-500;
+    }
+  }
+
+  .widget-footer strong {
+    @apply text-gray-600 font-semibold;
+  }
+
+  /* Dark mode for footer strong text */
+  @media (prefers-color-scheme: dark) {
+    .widget-footer strong {
+      @apply text-gray-300;
+    }
+  }
+
+  /* Conversation Layer */
+  .widget-conversation-layer {
+    @apply flex flex-col h-full bg-white;
+  }
+
+  /* Dark mode for conversation layer */
+  @media (prefers-color-scheme: dark) {
+    .conversation-layer {
+      @apply bg-gray-900/95;
+    }
+  }
+
+  .conversation-layer-content {
+    @apply flex-1 overflow-y-auto bg-white;
+  }
+  /* Dark mode for conversation layer content */
+  @media (prefers-color-scheme: dark) {
+    .conversation-layer-content {
+      @apply bg-gray-800 border-gray-700/80;
+    }
+  }
+
+  .conversation-layer-header {
+    @apply bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 text-white px-5 py-6 text-center relative;
+    background-size: 200% 200%;
+    @apply animate-gradient;
+  }
+
+  .conversation-layer-header::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-black/5 pointer-events-none;
+  }
+
+  .conversation-layer-avatar {
+    @apply w-14 h-14 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3 backdrop-blur-sm
+           border border-white/30 relative z-10;
+  }
+
+  .conversation-layer-title {
+    @apply text-lg font-semibold m-0 mb-2 tracking-tight relative z-10;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .conversation-layer-subtitle {
+    @apply text-xs opacity-90 m-0 font-medium tracking-wide relative z-10;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .conversation-layer-form {
+    @apply p-5 space-y-4 flex-1;
+  }
+
+  .conversation-layer-field {
+    @apply space-y-1.5;
+  }
+
+  .conversation-layer-label {
+    @apply block text-sm font-semibold text-gray-700 mb-1.5;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Dark mode for conversation layer label */
+  @media (prefers-color-scheme: dark) {
+    .conversation-layer-label {
+      @apply text-gray-200;
+    }
+  }
+
+  .conversation-layer-input {
+    @apply w-full px-3 py-2.5 border border-gray-200 rounded-xl
+           focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50
+           placeholder-gray-400 bg-gray-50/50 focus:bg-white transition-all duration-300
+           text-sm font-medium shadow-sm;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Dark mode for conversation layer input */
+  @media (prefers-color-scheme: dark) {
+    .conversation-layer-input {
+      @apply border-gray-600 placeholder-gray-500 bg-gray-700/50 focus:bg-gray-700 text-gray-100;
+    }
+  }
+
+  .conversation-layer-input::placeholder {
+    @apply font-normal;
+  }
+
+  .conversation-layer-button {
+    @apply w-full py-2.5 bg-gradient-to-r from-blue-600 to-purple-600 
+           text-white rounded-xl font-semibold transition-all duration-300 border-none cursor-pointer
+           shadow-lg hover:shadow-xl text-sm tracking-wide;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .conversation-layer-button:hover:not(:disabled) {
+    @apply scale-[1.02];
+  }
+
+  .conversation-layer-button:disabled {
+    @apply bg-gray-300 cursor-not-allowed opacity-60 hover:scale-100;
+  }
+
+  /* Dark mode for disabled conversation layer button */
+  @media (prefers-color-scheme: dark) {
+    .conversation-layer-button:disabled {
+      @apply bg-gray-600;
+    }
+  }
+
+  /* Skip button styles */
+  .conversation-layer-skip {
+    @apply w-full py-2.5 rounded-xl font-semibold transition-all duration-300 border-none cursor-pointer shadow-lg text-sm tracking-wide flex-1 bg-gray-200 text-gray-700 hover:bg-gray-300;
+    font-family: 'Inter', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    .conversation-layer-skip {
+      @apply bg-gray-800 text-gray-200 hover:bg-gray-700;
+    }
+  }
+
+  .conversation-layer-spinner {
+    @apply w-4 h-4 border-2 border-white/30 border-t-white rounded-full mx-auto;
+    @apply animate-spin;
+  }
+
+  .conversation-layer-footer {
+    @apply px-5 pb-5 text-center;
+  }
+
+  .conversation-layer-footer span {
+    @apply text-xs text-gray-500 leading-relaxed font-medium;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Dark mode for conversation layer footer */
+  @media (prefers-color-scheme: dark) {
+    .conversation-layer-footer span {
+      @apply text-gray-400;
+    }
+  }
+
+  /* Conversation Form Avatar */
+  .conversation-form-avatar {
+    @apply w-12 h-12 rounded-full overflow-hidden flex items-center justify-center bg-white/20 backdrop-blur-sm;
+  }
+
+  .conversation-form-avatar-img {
+    @apply w-full h-full object-cover;
+  }
+
+  .conversation-form-avatar-text {
+    @apply text-lg font-bold text-white;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Contact Info */
+  .conversation-layer-contact-info {
+    @apply flex flex-col gap-2 text-sm text-gray-600;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Dark mode for contact info */
+  @media (prefers-color-scheme: dark) {
+    .conversation-layer-contact-info {
+      @apply text-gray-300;
+    }
+  }
+
+  .conversation-layer-contact-item {
+    @apply flex items-center gap-2 hover:text-blue-600 transition-colors duration-200 font-medium;
+  }
+
+  /* Dark mode for contact item */
+  @media (prefers-color-scheme: dark) {
+    .conversation-layer-contact-item:hover {
+      @apply text-blue-400;
+    }
+  }
+
+  /* Mobile Responsive Adjustments */
+  @media (max-width: 640px) {
+    .widget-launcher {
+      @apply bottom-4 right-4;
+    }
+
+    .widget-launcher-button {
+      @apply w-12 h-12;
+    }
+
+    .widget-header {
+      @apply px-4 py-3;
+    }
+
+    .widget-title {
+      @apply text-sm;
+    }
+
+    .widget-subtitle {
+      @apply text-xs;
+    }
+
+    .widget-messages-list {
+      @apply p-4 space-y-3 overflow-y-auto h-full;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(156, 163, 175, 0.5) transparent;
+    }
+
+    .widget-input {
+      @apply px-3 py-3;
+    }
+
+    .widget-input-container {
+      @apply gap-1.5;
+    }
+
+    .widget-send-button,
+    .widget-mic-button,
+    .widget-upload-button {
+      @apply w-9 h-9;
+    }
+
+    .widget-send-button svg,
+    .widget-mic-button svg,
+    .widget-upload-button svg {
+      @apply w-3.5 h-3.5;
+    }
+  }
+
+  /* Very small mobile adjustments */
+  @media (max-width: 480px) {
+    .widget-header {
+      @apply px-3 py-2.5;
+    }
+
+    .widget-avatar {
+      @apply w-8 h-8;
+    }
+
+    .widget-menu-button,
+    .widget-close-button {
+      @apply w-7 h-7;
+    }
+
+    .widget-messages-list {
+      @apply p-2.5;
+    }
+
+    .widget-input {
+      @apply px-2.5 py-2.5;
+    }
+  }
+
+  @layer utilities {
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes scale-in {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes gradient {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    @keyframes slide-up {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fade-in-down {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes message-slide {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes typing-bounce {
+      0%,
+      60%,
+      100% {
+        transform: translateY(0);
+      }
+      30% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes pulse-red {
+      0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+      }
+    }
+
+    .animate-fade-in {
+      animation: fade-in 0.3s ease-out;
+    }
+
+    .animate-scale-in {
+      animation: scale-in 0.3s ease-out;
+    }
+
+    .animate-gradient {
+      animation: gradient 3s ease infinite;
+    }
+
+    .animate-slide-up {
+      animation: slide-up 0.4s ease-out;
+    }
+
+    .animate-fade-in-down {
+      animation: fade-in-down 0.2s ease-out;
+    }
+
+    .animate-message-slide {
+      animation: message-slide 0.3s ease-out;
+    }
+
+    .animate-typing-bounce {
+      animation: typing-bounce 1.4s ease-in-out infinite;
+    }
+  }
+  /* Post Conversation Form Styles */
+  .post-conversation-tabs {
+    @apply flex border-b border-gray-200 mb-5;
+  }
+
+  /* Dark mode for tabs */
+  @media (prefers-color-scheme: dark) {
+    .post-conversation-tabs {
+      @apply border-gray-700;
+    }
+  }
+
+  .tab-button {
+    @apply flex-1 px-4 py-3 bg-transparent border-none cursor-pointer text-sm text-gray-600 
+           border-b-2 border-transparent transition-all duration-200 font-medium;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Dark mode for tab button */
+  @media (prefers-color-scheme: dark) {
+    .tab-button {
+      @apply text-gray-400;
+    }
+  }
+
+  .tab-button.active {
+    @apply text-blue-600 border-blue-600;
+  }
+
+  /* Dark mode for active tab button */
+  @media (prefers-color-scheme: dark) {
+    .tab-button.active {
+      @apply text-blue-400 border-blue-400;
+    }
+  }
+
+  .rating-stars {
+    @apply flex gap-2 mt-2;
+  }
+
+  .star {
+    @apply bg-transparent border-none text-2xl cursor-pointer opacity-30 
+           transition-all duration-200 hover:opacity-60 hover:scale-110;
+  }
+
+  .star.filled {
+    @apply opacity-100;
+  }
+
+  .star:hover {
+    @apply transform scale-110;
+  }
+
+  .radio-group {
+    @apply flex flex-col gap-2 mt-2;
+  }
+
+  .radio-option {
+    @apply flex items-center gap-2 cursor-pointer p-2 rounded-lg hover:bg-gray-50 
+           transition-all duration-200 text-gray-700 font-medium;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Dark mode for radio option */
+  @media (prefers-color-scheme: dark) {
+    .radio-option {
+      @apply hover:bg-gray-800/50 text-gray-200;
+    }
+  }
+
+  .radio-option input[type='radio'] {
+    @apply w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 
+           focus:ring-2 cursor-pointer;
+  }
+
+  /* Dark mode for radio input */
+  @media (prefers-color-scheme: dark) {
+    .radio-option input[type='radio'] {
+      @apply bg-gray-700 border-gray-600 text-blue-500 focus:ring-blue-400;
+    }
+  }
+
+  .conversation-layer-textarea {
+    @apply w-full min-h-20 px-3 py-2.5 border border-gray-200 rounded-xl
+           focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50
+           placeholder-gray-400 bg-gray-50/50 focus:bg-white transition-all duration-300
+           text-sm font-medium shadow-sm resize-y;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Dark mode for textarea */
+  @media (prefers-color-scheme: dark) {
+    .conversation-layer-textarea {
+      @apply border-gray-600 placeholder-gray-500 bg-gray-700/50 focus:bg-gray-700 text-gray-100;
+    }
+  }
+
+  .field-help {
+    @apply text-gray-500 text-xs mt-1 block font-medium leading-relaxed;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Dark mode for field help */
+  @media (prefers-color-scheme: dark) {
+    .field-help {
+      @apply text-gray-400;
+    }
+  }
+  .confirmation-overlay {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-[10000] flex items-center justify-center p-4;
+    @apply animate-fade-in;
+  }
+
+  .confirmation-modal {
+    @apply bg-white rounded-2xl shadow-xl border border-gray-100/80 p-6 max-w-sm w-full mx-4;
+    @apply animate-scale-in;
+  }
+
+  /* Dark mode for confirmation modal */
+  @media (prefers-color-scheme: dark) {
+    .confirmation-modal {
+      @apply bg-gray-800 border-gray-700/80;
+    }
+  }
+
+  .confirmation-modal h3 {
+    @apply text-lg font-semibold text-gray-800 mb-3 m-0 tracking-tight;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Dark mode for confirmation modal title */
+  @media (prefers-color-scheme: dark) {
+    .confirmation-modal h3 {
+      @apply text-gray-100;
+    }
+  }
+
+  .confirmation-modal p {
+    @apply text-gray-600 mb-6 m-0 leading-relaxed text-sm font-medium;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Dark mode for confirmation modal text */
+  @media (prefers-color-scheme: dark) {
+    .confirmation-modal p {
+      @apply text-gray-300;
+    }
+  }
+
+  .confirmation-buttons {
+    @apply flex gap-3 justify-end;
+  }
+
+  .btn-cancel {
+    @apply px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl 
+           font-semibold transition-all duration-300 border-none cursor-pointer
+           shadow-sm hover:shadow-md text-sm tracking-wide;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Dark mode for cancel button */
+  @media (prefers-color-scheme: dark) {
+    .btn-cancel {
+      @apply bg-gray-700 hover:bg-gray-600 text-gray-200;
+    }
+  }
+
+  .btn-cancel:hover {
+    @apply scale-[1.02];
+  }
+
+  .btn-confirm {
+    @apply px-4 py-2.5 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700
+           text-white rounded-xl font-semibold transition-all duration-300 border-none cursor-pointer
+           shadow-lg hover:shadow-xl text-sm tracking-wide;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .btn-confirm:hover {
+    @apply scale-[1.02];
+  }
+
+  /* Mobile responsive adjustments for confirmation modal */
+  @media (max-width: 640px) {
+    .confirmation-modal {
+      @apply p-5 mx-3;
+    }
+
+    .confirmation-modal h3 {
+      @apply text-base mb-2;
+    }
+
+    .confirmation-modal p {
+      @apply mb-5 text-xs;
+    }
+
+    .confirmation-buttons {
+      @apply gap-2;
+    }
+
+    .btn-cancel,
+    .btn-confirm {
+      @apply px-3 py-2 text-xs;
+    }
+  }
+  /* Markdown Content Styles */
+  .widget-markdown-content a {
+    @apply text-blue-600 hover:text-blue-800 underline decoration-solid underline-offset-2 
+           hover:decoration-2 transition-all duration-200;
+  }
+
+  /* Dark mode for markdown links */
+  @media (prefers-color-scheme: dark) {
+    .widget-markdown-content a {
+      @apply text-blue-400 hover:text-blue-300;
+    }
+  }
+
+  /* Markdown images spacing */
+  .widget-markdown-content img {
+    @apply my-3 max-w-full h-auto rounded-lg;
+  }
+
+  .widget-input-container.drag-over {
+    @apply border-blue-500 bg-blue-50;
+  }
+
+  /* Dark mode for drag over */
+  @media (prefers-color-scheme: dark) {
+    .widget-input-container.drag-over {
+      @apply border-blue-400 bg-blue-900/20;
+    }
+  }
+
+  .widget-drop-overlay {
+    @apply absolute inset-0 border-2 border-dashed border-blue-500 bg-blue-50/80 
+           flex items-center justify-center rounded-lg z-10;
+  }
+
+  /* Dark mode for drop overlay */
+  @media (prefers-color-scheme: dark) {
+    .widget-drop-overlay {
+      @apply border-blue-400 bg-blue-900/40;
+    }
+  }
+
+  .widget-drop-text {
+    @apply text-blue-600 font-medium pointer-events-none;
+  }
+
+  /* Dark mode for drop text */
+  @media (prefers-color-scheme: dark) {
+    .widget-drop-text {
+      @apply text-blue-400;
+    }
+  }
+
+  /* Error Modal */
+  .widget-modal-overlay {
+    @apply fixed inset-0 bg-black/50 flex items-center justify-center z-50;
+  }
+
+  .widget-modal {
+    @apply bg-white rounded-lg shadow-xl p-6 max-w-sm mx-4 animate-scale-in;
+  }
+
+  /* Dark mode for modal */
+  @media (prefers-color-scheme: dark) {
+    .widget-modal {
+      @apply bg-gray-800 text-white;
+    }
+  }
+
+  .widget-modal-header {
+    @apply flex items-center gap-3 mb-4;
+  }
+
+  .widget-modal-icon {
+    @apply text-red-500 flex-shrink-0;
+  }
+
+  .widget-modal-title {
+    @apply text-lg font-semibold text-gray-900;
+  }
+
+  /* Dark mode for modal title */
+  @media (prefers-color-scheme: dark) {
+    .widget-modal-title {
+      @apply text-white;
+    }
+  }
+
+  .widget-modal-content {
+    @apply text-gray-600 mb-6;
+  }
+
+  /* Dark mode for modal content */
+  @media (prefers-color-scheme: dark) {
+    .widget-modal-content {
+      @apply text-gray-300;
+    }
+  }
+
+  .widget-modal-actions {
+    @apply flex justify-end;
+  }
+
+  .widget-modal-button {
+    @apply px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 
+           transition-colors duration-200 font-medium;
+  }
+  .widget-message-image {
+    @apply my-2 max-w-32 max-h-24 object-cover rounded-lg shadow-sm border border-gray-200/60
+           cursor-pointer hover:shadow-md transition-all duration-200 hover:scale-105 block;
+  }
+
+  /* Dark mode for message images */
+  @media (prefers-color-scheme: dark) {
+    .widget-message-image {
+      @apply border-gray-600/60;
+    }
+  }
+  /* Waiting for Support Indicator */
+  .waiting-for-support-indicator {
+    @apply flex items-center justify-center py-4 px-4 bg-blue-50/60 border-y border-blue-100/60;
+  }
+
+  /* Dark mode for waiting indicator */
+  @media (prefers-color-scheme: dark) {
+    .waiting-for-support-indicator {
+      @apply bg-blue-900/20 border-blue-800/40;
+    }
+  }
+
+  .waiting-content {
+    @apply flex items-center gap-3;
+  }
+
+  .waiting-spinner {
+    @apply flex-shrink-0;
+  }
+
+  .spinner {
+    @apply w-5 h-5 border-2 border-blue-300 border-t-blue-600 rounded-full animate-spin;
+  }
+
+  /* Dark mode for spinner */
+  @media (prefers-color-scheme: dark) {
+    .spinner {
+      @apply border-blue-700 border-t-blue-400;
+    }
+  }
+
+  .waiting-text {
+    @apply flex flex-col;
+  }
+
+  .waiting-title {
+    @apply text-sm font-semibold text-blue-700 m-0 leading-tight;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Dark mode for waiting title */
+  @media (prefers-color-scheme: dark) {
+    .waiting-title {
+      @apply text-blue-300;
+    }
+  }
+
+  .waiting-subtitle {
+    @apply text-xs text-blue-600/80 m-0 mt-0.5 font-medium;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Dark mode for waiting subtitle */
+  @media (prefers-color-scheme: dark) {
+    .waiting-subtitle {
+      @apply text-blue-400/80;
+    }
+  }
+
+  /* Mobile responsive for waiting indicator */
+  @media (max-width: 640px) {
+    .waiting-for-support-indicator {
+      @apply py-3 px-3;
+    }
+
+    .waiting-content {
+      @apply gap-2.5;
+    }
+
+    .spinner {
+      @apply w-4 h-4;
+    }
+
+    .waiting-title {
+      @apply text-xs;
+    }
+
+    .waiting-subtitle {
+      @apply text-xs;
+    }
+  }
+  @keyframes streaming {
+    0% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-streaming,
+  .streaming-message-bubble {
+    animation: streaming 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .streaming-message-bubble {
+    @apply widget-message-bubble bg-white text-gray-800 rounded-bl-md border border-gray-100/80 shadow-md;
+  }
+
+  .streaming-message-sender {
+    @apply widget-message-sender;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .streaming-message-bubble {
+      @apply bg-gray-900 text-gray-100 border-gray-800;
+    }
+    .streaming-message-sender {
+      @apply text-gray-200;
+    }
+  }
+
+  .blinking-cursor {
+    display: inline-block;
+    width: 1ch;
+    color: #a855f7;
+    animation: blink 1s steps(2, start) infinite;
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-left: 2px;
+  }
+
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes streaming-dot {
+    0%,
+    100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.4);
+    }
+  }
+
+  .animate-streaming-dot {
+    animation: streaming-dot 1.2s infinite;
+  }
+  .widget-message-sender {
+    @apply font-bold uppercase mb-1 text-xs tracking-wide text-gray-200;
+  }
+  .widget-message-image-skeleton {
+    @apply w-44 h-32 bg-gray-200 text-gray-400 flex items-center justify-center rounded-lg text-sm my-2;
+  }
+  .widget-message-feedback {
+    @apply flex gap-2 mt-2 items-center;
+  }
+
+  .widget-feedback-btn {
+    @apply w-8 h-8 flex items-center justify-center rounded-full border border-gray-200 bg-white text-xl
+         shadow-sm transition-all duration-200 cursor-pointer hover:bg-blue-50 hover:border-blue-400
+         hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400/40;
+  }
+
+  .widget-feedback-btn.selected {
+    @apply bg-blue-600 text-white border-blue-600 shadow-md scale-105;
+    font-weight: bold;
+  }
+
+  .widget-feedback-btn:disabled {
+    @apply opacity-60 cursor-not-allowed;
+  }
+
+  /* Dark mode for feedback buttons */
+  @media (prefers-color-scheme: dark) {
+    .widget-feedback-btn {
+      @apply bg-gray-800 border-gray-700 text-gray-200 hover:bg-blue-900/30 hover:border-blue-500 hover:text-blue-400;
+    }
+    .widget-feedback-btn.selected {
+      @apply bg-blue-500 text-white border-blue-500;
+    }
+  }
+}

@@ -1,0 +1,13 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nextjs-chatwidget
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    volumes:
+      - ./.env:/app/.env.production
+    ports:
+      - "3334:3334"
